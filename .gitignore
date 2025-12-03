@@ -1,0 +1,8 @@
+# Ignore data processing files
+schemes.csv
+women_schemes.xlsx
+women.py
+
+# Ignore other common items
+node_modules/
+.DS_Store

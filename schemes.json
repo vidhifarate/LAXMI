@@ -1,0 +1,134 @@
+[
+  {
+    "title": "Beti Bachao Beti Padhao",
+    "description": "A campaign to generate awareness and improve the efficiency of welfare services intended for girls in India.",
+    "ageGroup": "18-25",
+    "income": "low"
+  },
+  {
+    "title": "Sukanya Samriddhi Yojana",
+    "description": "A government-backed savings scheme for the benefit of the girl child with high interest rates and tax benefits.",
+    "ageGroup": "18-25",
+    "income": "middle"
+  },
+  {
+    "title": "Pradhan Mantri Matru Vandana Yojana",
+    "description": "Provides financial assistance to pregnant and lactating mothers for the first live birth.",
+    "ageGroup": "26-40",
+    "income": "low"
+  },
+  {
+    "title": "Working Women Hostel Scheme",
+    "description": "Provides safe and affordable housing for working women in cities.",
+    "ageGroup": "26-40",
+    "income": "middle"
+  },
+  {
+    "title": "Mahila Shakti Kendra",
+    "description": "Empowers rural women through community participation and skill development programs.",
+    "ageGroup": "41+",
+    "income": "low"
+  },
+  {
+    "title": "National Creche Scheme",
+    "description": "Provides daycare facilities to children of working mothers, ensuring their safety and development.",
+    "ageGroup": "26-40",
+    "income": "low"
+  },
+  {
+    "title": "STEP Scheme",
+    "description": "Support to Training and Employment Program for Women aims to provide skills that give employability to women.",
+    "ageGroup": "18-25",
+    "income": "low"
+  },
+  {
+    "title": "Ujjwala Scheme",
+    "description": "Provides free LPG connections to women from below poverty line households to reduce health hazards.",
+    "ageGroup": "26-40",
+    "income": "low"
+  },
+  {
+    "title": "Indira Gandhi Matritva Sahyog Yojana",
+    "description": "A conditional cash transfer scheme for pregnant and lactating women to improve their health and nutrition.",
+    "ageGroup": "26-40",
+    "income": "low"
+  },
+  {
+    "title": "Support to Women in Agriculture",
+    "description": "Provides training and support to women farmers to enhance their productivity and income.",
+    "ageGroup": "41+",
+    "income": "middle"
+  },
+  {
+    "title": "One Stop Centre Scheme",
+    "description": "Provides integrated support and assistance to women affected by violence in both private and public spaces.",
+    "ageGroup": "18-25",
+    "income": "low"
+  },
+  {
+    "title": "Pradhan Mantri Ujjwala Yojana",
+    "description": "Provides free LPG connections to women from BPL households to ensure clean cooking fuel.",
+    "ageGroup": "26-40",
+    "income": "low"
+  },
+  {
+    "title": "Swadhar Greh Scheme",
+    "description": "Provides shelter, food, and other services to women in difficult circumstances such as those facing domestic violence or abandoned women.",
+    "ageGroup": "18-40",
+    "income": "low"
+  },
+  {
+    "title": "Rashtriya Mahila Kosh",
+    "description": "A national fund to provide micro-financing to women in rural areas to support their income-generating activities.",
+    "ageGroup": "18-40",
+    "income": "low"
+  },
+  {
+    "title": "Beti Hai Anmol",
+    "description": "Encourages families to celebrate the birth of daughters and provides financial assistance for their upbringing and education.",
+    "ageGroup": "0-18",
+    "income": "low"
+  },
+  {
+    "title": "Women Entrepreneurship Platform (WEP)",
+    "description": "Provides a platform for women entrepreneurs to access financial, technological, and networking opportunities to start and grow their businesses.",
+    "ageGroup": "18-40",
+    "income": "middle"
+  },
+  {
+    "title": "Mahila Coir Yojana",
+    "description": "Promotes the use of coir products by women, providing training and financial support for coir-based entrepreneurship.",
+    "ageGroup": "18-40",
+    "income": "low"
+  },
+  {
+    "title": "Pradhan Mantri Awas Yojana (PMAY) for Women",
+    "description": "Provides housing loans at affordable rates for women to empower them with the ownership of a home.",
+    "ageGroup": "26-50",
+    "income": "low-middle"
+  },
+  {
+    "title": "Self-Help Groups (SHGs) for Women",
+    "description": "Helps women form groups to provide mutual support in areas such as savings, credit, and entrepreneurship.",
+    "ageGroup": "18-40",
+    "income": "low"
+  },
+  {
+    "title": "National Financial Literacy Campaign for Women",
+    "description": "Aims to enhance the financial literacy of women through training programs on savings, investments, and loans.",
+    "ageGroup": "18-50",
+    "income": "middle"
+  },
+  {
+    "title": "Skill Development Initiative for Women",
+    "description": "Provides free skill development training to women in areas such as tailoring, beauty, and IT for better job opportunities.",
+    "ageGroup": "18-40",
+    "income": "low-middle"
+  },
+  {
+    "title": "Bihar Mahila Udyami Yojana",
+    "description": "Provides financial assistance and training to women entrepreneurs to promote self-employment in Bihar.",
+    "ageGroup": "18-50",
+    "income": "middle"
+  }
+]

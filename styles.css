@@ -1,0 +1,358 @@
+/* styles.css */
+
+/* Root variables */
+:root {
+  --primary-color: #1C2B78;
+  --secondary-color: rgb(246, 245, 241);
+  --accent-color: #EDF7FE;
+  --text-color: #1f1f1f;
+  --border-color: #ddd;
+}
+
+body {
+  font-family: 'Helvetica Neue', sans-serif;
+  background-color: var(--accent-color);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+/* Header */
+/* header {
+  background-color: var(--secondary-color);
+  color: #1a237e;
+  border-bottom: 3px solid #1a237e;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+#appTitle {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+nav a {
+  color: #333;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: bold;
+  transition: color 0.3s ease;
+  margin-right: 1rem;
+}
+
+nav a.active {
+  color: #1a237e;
+  border-bottom: 2px solid #1a237e;
+  padding-bottom: 2px; */
+
+
+/* Hero section */
+.hero {
+  position: relative;
+  height: 75vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background-color: var(--primary-color);
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  text-align: left; padding: 2rem;
+  background: rgba(1, 8, 105, 0.3);
+}
+
+.hero-content {
+  color: var(--secondary-color);
+  max-width: 600px;
+}
+
+.hero-btn {
+  display: block;
+  text-align: center;
+  width: 220px;
+  background-color: var(--primary-color);
+  color: var(--secondary-color);
+  border: none;
+  border-radius: 25px;
+  padding: 0.8rem;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-bottom: 1rem;
+}
+
+.hero-btn:hover, .hero-btn:focus {
+  background-color: #142060;
+  color: var(--secondary-color);
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  padding: 1rem;
+  background: var(--secondary-color);
+  border-radius: 8px;
+  margin-top: 2rem;
+}
+
+/* Scheme Cards */
+.scheme-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem 0;
+}
+
+.card {
+  background-color: var(--secondary-color);
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.card h3 {
+  color: var(--primary-color);
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.card button {
+  margin-top: 1rem;
+  background-color: var(--primary-color);
+  color: var(--secondary-color);
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.card button:hover, 
+.card button:focus {
+  background-color: #142060;
+  color: var(--secondary-color);
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 1rem;
+  background-color: var(--primary-color);
+  color: var(--secondary-color);
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.modal-content {
+  background-color: white;
+  padding: 2rem;
+  max-width: 500px;
+  border-radius: 8px;
+  position: relative;
+}
+
+.close-modal {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+/* ---------- UNIVERSAL HEADER STYLES ---------- */
+header {
+  background-color: var(--secondary-color);
+  color: #1a237e;
+  border-bottom: 3px solid #1a237e;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 0.6rem 1rem;
+}
+
+.logo {
+  height: 70px;
+  width: auto;
+}
+
+#appTitle {
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin: 0;
+  color: var(--primary-color);
+}
+
+nav a {
+  color: #333;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+nav a.active {
+  color: var(--primary-color);
+  border-bottom: 2px solid var(--primary-color);
+  padding-bottom: 2px;
+}
+
+nav a:hover {
+  color: var(--primary-color);
+}
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.menu-toggle span {
+  height: 3px;
+  width: 25px;
+  background: #333;
+  border-radius: 2px;
+}
+
+@media (max-width: 768px) {
+  #navMenu {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    background: white;
+    border: 1px solid #ccc;
+    padding: 1rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+  #navMenu.show {
+    display: flex;
+  }
+  .menu-toggle {
+    display: flex;
+  }
+}
+
+/* ---------- EDUCATION PAGE ---------- */
+.subtitle {
+  font-size: 1rem;
+  color: #b3c0ff;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.card {
+  background-color: var(--secondary-color);
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.card-header {
+  padding: 1rem;
+  font-weight: bold;
+  color: white;
+}
+
+.card-content {
+  padding: 1rem;
+}
+
+/* Category colors */
+.card-header.blogs { background-color: var(--bs-info); }
+.card-header.podcasts { background-color: #B39DDB; }
+.card-header.youtube { background-color: #81C784; }
+.card-header.pensions { background-color: #FF8A65; }
+
+/* ---------- CHATBOT ---------- */
+#chat-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+}
+
+#chat-toggle {
+  background-color: var(--secondary-color);
+  border: none;
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+#chat-widget {
+  display: none;
+  flex-direction: column;
+  width: 300px;
+  height: 400px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  position: absolute;
+  bottom: 70px;
+  right: 0;
+  overflow: hidden;
+  font-family: sans-serif;
+}
+
+#chat-header {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 10px;
+  font-weight: bold;
+  text-align: center;
+}
+
+#chat-window {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  font-size: 0.9rem;
+}
+
+#chat-input {
+  display: flex;
+  border-top: 1px solid #ddd;
+}
+
+#chat-input input {
+  flex: 1;
+  border: none;
+  padding: 10px;
+}
+
+#chat-input button {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 0 15px;
+  font-size: 1rem;
+  cursor: pointer;
+}

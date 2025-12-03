@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Multi-Step Government Scheme Form</title>
+  <style>
+    :root {
+      --primary-color: #1C2B78;
+      --secondary-color:  rgb(246, 245, 241);
+      --accent-color: #EDF7FE;
+      --text-color: #1f1f1f;
+      --border-color: #ddd;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Helvetica Neue', sans-serif;
+      background-color: var(--accent-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      padding: 0;
+    }
+
+    header {
+      background-color:   rgb(246, 245, 241);;
+      color: #1a237e;
+      padding: 0.8rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid #1a237e;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    #appTitle {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin: 0;
+    }
+
+    #appTitle span {
+      display: block;
+      font-size: 0.9rem;
+      color: #444;
+      font-weight: normal;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    nav a {
+      color: #333;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    nav a.active {
+      color: #1a237e;
+      border-bottom: 2px solid #1a237e;
+      padding-bottom: 2px;
+    }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+    }
+
+    .menu-toggle span {
+      height: 3px;
+      width: 25px;
+      background: #333;
+      border-radius: 2px;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        right: 20px;
+        background: white;
+        border: 1px solid #ccc;
+        padding: 1rem;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      nav.show {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+    }
+
+    .form-container {
+      background-color: var(--secondary-color);
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      max-width: 500px;
+      margin: 30px auto;
+      text-align: center;
+    }
+
+    .progress-bar {
+      width: 100%;
+      background-color: var(--border-color);
+      border-radius: 8px;
+      margin-bottom: 20px;
+      height: 12px;
+      overflow: hidden;
+    }
+
+    #progressFill {
+      height: 100%;
+      width: 33.3%;
+      background-color: #4CAF50;
+      transition: width 0.3s ease-in-out;
+    }
+
+    h2 {
+      color: var(--primary-color);
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: var(--text-color);
+      text-align: left;
+    }
+
+    select,
+    input[type="text"],
+    input[type="email"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 20px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      font-size: 16px;
+    }
+
+    .navigation-buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    button[type="button"],
+    button[type="submit"] {
+      background-color: var(--primary-color);
+      color: var(--secondary-color);
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button[type="button"]:hover,
+    button[type="submit"]:hover {
+      background-color: #142060;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 600px) {
+      .form-container {
+        padding: 20px;
+        width: 100%;
+      }
+
+      .navigation-buttons {
+        flex-direction: column;
+      }
+
+      button[type="button"],
+      button[type="submit"] {
+        width: 100%;
+      }
+    }
+  </style>
+  <script>
+    function toggleMenu() {
+      document.getElementById('navMenu').classList.toggle('show');
+    }
+  </script>
+</head>
+<body>
+    <!-- <--header--> 
+ <div id="header"></div>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+  $(function(){
+    $("#header").load("header.html");
+  });
+</script>
+
+  <div class="form-container">
+    <!-- Progress Bar -->
+    <div class="progress-bar">
+      <div id="progressFill"></div>
+    </div>
+
+    <form id="schemeForm" action="#" method="post">
+      <!-- Step 1 -->
+      <div id="step1">
+        <h2>Step 1: Basic Info</h2>
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName" name="fullName" required>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" required>
+
+        <div class="navigation-buttons">
+          <button type="button" onclick="goToStep(2)">Next</button>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div id="step2" class="hidden">
+        <h2>Step 2: Personal Details</h2>
+
+        <label for="age">Age</label>
+        <select id="age" name="age" required>
+          <option value="">-- Select Age --</option>
+          <script>
+            for (let i = 1; i <= 100; i++) {
+              document.write(`<option value="${i}">${i}</option>`);
+            }
+          </script>
+        </select>
+
+        <label for="maritalStatus">Marital Status</label>
+        <select id="maritalStatus" name="maritalStatus" required>
+          <option value="">-- Select Marital Status --</option>
+          <option value="Married">Married</option>
+          <option value="Unmarried">Unmarried</option>
+          <option value="Divorced">Divorced</option>
+          <option value="Separated">Separated</option>
+        </select>
+
+        <label for="areaOfResidence">Area of Residence</label>
+        <select id="areaOfResidence" name="areaOfResidence" required>
+          <option value="">-- Select Area --</option>
+          <option value="Urban">Urban</option>
+          <option value="Rural">Rural</option>
+        </select>
+
+        <div class="navigation-buttons">
+          <button type="button" onclick="goToStep(1)">Back</button>
+          <button type="button" onclick="goToStep(3)">Next</button>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div id="step3" class="hidden">
+        <h2>Step 3: Caste Information</h2>
+
+        <label for="caste">Select Your Caste</label>
+        <select id="caste" name="caste" required>
+          <option value="">-- Select Caste --</option>
+          <option value="OBC">Other Backward Class (OBC)</option>
+          <option value="PVTG">Particularly Vulnerable Tribal Group (PVTG)</option>
+          <option value="SC">Scheduled Caste (SC)</option>
+          <option value="ST">Scheduled Tribe (ST)</option>
+        </select>
+
+        <label for="minority">Do you belong to minority?</label>
+        <select id="minority" name="minority" required>
+          <option value="">-- Select --</option>
+          <option value="Yes">Yes</option>
+          <option value="No">No</option>
+        </select>
+
+        <label for="bpl">Do you belong to BPL category?</label>
+        <select id="bpl" name="bpl" required>
+          <option value="">-- Select --</option>
+          <option value="Yes">Yes</option>
+          <option value="No">No</option>
+        </select>
+
+        <div class="navigation-buttons">
+          <button type="button" onclick="goToStep(2)">Back</button>
+          <button type="submit">Submit Application</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function goToStep(step) {
+      const steps = ['step1', 'step2', 'step3'];
+      steps.forEach(s => document.getElementById(s).classList.add('hidden'));
+
+      if (step === 2) {
+        const fullName = document.getElementById('fullName').value.trim();
+        const email = document.getElementById('email').value.trim();
+        if (!fullName || !email) {
+          alert("Please fill in your name and email.");
+          document.getElementById('step1').classList.remove('hidden');
+          updateProgress(1);
+          return;
+        }
+      }
+
+      if (step === 3) {
+        const age = document.getElementById('age').value;
+        const maritalStatus = document.getElementById('maritalStatus').value;
+        const area = document.getElementById('areaOfResidence').value;
+        if (!age || !maritalStatus || !area) {
+          alert("Please complete all personal details.");
+          document.getElementById('step2').classList.remove('hidden');
+          updateProgress(2);
+          return;
+        }
+      }
+
+      document.getElementById(`step${step}`).classList.remove('hidden');
+      updateProgress(step);
+    }
+
+    function updateProgress(step) {
+      const progress = document.getElementById('progressFill');
+      if (step === 1) progress.style.width = '33.3%';
+      else if (step === 2) progress.style.width = '66.6%';
+      else if (step === 3) progress.style.width = '100%';
+    }
+
+    document.getElementById('schemeForm').addEventListener('submit', function (e) {
+      const caste = document.getElementById('caste').value;
+      const minority = document.getElementById('minority').value;
+      const bpl = document.getElementById('bpl').value;
+      if (!caste || !minority || !bpl) {
+        e.preventDefault();
+        alert("Please select your caste, minority status, and BPL category before submitting.");
+      }
+    });
+  </script>
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({pageLanguage: 'en', includedLanguages: 'hi', layout: google.translate.TranslateElement.InlineLayout.SIMPLE}, 'google_translate_element');
+    }
+  </script>
+  <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>

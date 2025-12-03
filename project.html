@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Swipeable Portrait Images with Draggable Text</title>
+  <!-- Swiper CSS -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"
+  />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f0f0f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px;
+    }
+
+    .swiper {
+      width: 300px;
+      height: 533px; /* 9:16 ratio */
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .swiper-slide {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      user-select: none;
+    }
+
+    .portrait-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    /* Draggable text styling */
+    .draggable-text {
+      position: absolute;
+      top: 20%;
+      left: 10%;
+      cursor: move;
+      user-select: none;
+      padding: 2px 5px;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 5px;
+      font-family: Arial, sans-serif;
+      font-size: 20px;
+      color: black;
+      max-width: 80%;
+      white-space: nowrap;
+      z-index: 10;
+      touch-action: none; /* for pointer events */
+    }
+
+    /* Controls */
+    .controls {
+      width: 300px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    input[type="text"], select, input[type="color"], input[type="number"] {
+      padding: 6px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    label {
+      font-weight: 600;
+    }
+
+    button {
+      padding: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      background: #007bff;
+      color: white;
+      border-radius: 5px;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="swiper">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide">
+        <img
+          src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=540&q=80"
+          alt="Portrait 1"
+          class="portrait-image"
+        />
+        <div class="draggable-text" contenteditable="true" spellcheck="false" data-slide="0">Hello #1</div>
+      </div>
+      <div class="swiper-slide">
+        <img
+          src="https://images.unsplash.com/photo-1516684669134-de6d7772b2a3?auto=format&fit=crop&w=540&q=80"
+          alt="Portrait 2"
+          class="portrait-image"
+        />
+        <div class="draggable-text" contenteditable="true" spellcheck="false" data-slide="1">Hello #2</div>
+      </div>
+      <div class="swiper-slide">
+        <img
+          src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=540&q=80"
+          alt="Portrait 3"
+          class="portrait-image"
+        />
+        <div class="draggable-text" contenteditable="true" spellcheck="false" data-slide="2">Hello #3</div>
+      </div>
+    </div>
+    <!-- Pagination and Navigation -->
+    <div class="swiper-pagination"></div>
+  </div>
+
+  <div class="controls">
+    <label for="textInput">Add/Edit Text:</label>
+    <input type="text" id="textInput" placeholder="Enter text here" />
+
+    <label for="fontSize">Font Size (px):</label>
+    <input type="number" id="fontSize" min="10" max="72" value="20" />
+
+    <label for="fontFamily">Font Family:</label>
+    <select id="fontFamily">
+      <option value="Arial, sans-serif" selected>Arial</option>
+      <option value="'Courier New', Courier, monospace">Courier New</option>
+      <option value="'Georgia', serif">Georgia</option>
+      <option value="'Times New Roman', Times, serif">Times New Roman</option>
+      <option value="'Verdana', sans-serif">Verdana</option>
+      <option value="'Comic Sans MS', cursive, sans-serif">Comic Sans MS</option>
+    </select>
+
+    <label for="fontColor">Font Color:</label>
+    <input type="color" id="fontColor" value="#000000" />
+  </div>
+
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+  <script>
+    // Initialize Swiper
+    const swiper = new Swiper('.swiper', {
+      pagination: {
+        el: '.swiper-pagination',
+      },
+      spaceBetween: 10,
+    });
+
+    // Track currently active slide
+    let activeSlideIndex = swiper.activeIndex;
+
+    // Get all draggable text elements
+    const draggableTexts = document.querySelectorAll('.draggable-text');
+    const textInput = document.getElementById('textInput');
+    const fontSizeInput = document.getElementById('fontSize');
+    const fontFamilyInput = document.getElementById('fontFamily');
+    const fontColorInput = document.getElementById('fontColor');
+
+    // Function to update input fields based on active slide text
+    function updateControlsForSlide(index) {
+      const dt = draggableTexts[index];
+      if (!dt) return;
+
+      textInput.value = dt.textContent;
+      fontSizeInput.value = parseInt(window.getComputedStyle(dt).fontSize);
+      fontFamilyInput.value = window.getComputedStyle(dt).fontFamily.replace(/"/g, "");
+      // Color might be rgb, convert to hex
+      const color = window.getComputedStyle(dt).color;
+      fontColorInput.value = rgbToHex(color);
+    }
+
+    // Helper to convert rgb(a) string to hex color
+    function rgbToHex(rgb) {
+      const result = /^rgba?\((\d+),\s*(\d+),\s*(\d+)/i.exec(rgb);
+      if (!result) return '#000000';
+      return (
+        '#' +
+        [1, 2, 3]
+          .map((n) => {
+            const hex = parseInt(result[n]).toString(16);
+            return hex.length === 1 ? '0' + hex : hex;
+          })
+          .join('')
+      );
+    }
+
+    // When slide changes, update inputs
+    swiper.on('slideChange', () => {
+      activeSlideIndex = swiper.activeIndex;
+      updateControlsForSlide(activeSlideIndex);
+    });
+
+    // Initialize inputs for the first slide
+    updateControlsForSlide(activeSlideIndex);
+
+    // Input event handlers to update text properties
+    textInput.addEventListener('input', () => {
+      const dt = draggableTexts[activeSlideIndex];
+      if (dt) dt.textContent = textInput.value;
+    });
+
+    fontSizeInput.addEventListener('input', () => {
+      const dt = draggableTexts[activeSlideIndex];
+      if (dt) dt.style.fontSize = fontSizeInput.value + 'px';
+    });
+
+    fontFamilyInput.addEventListener('change', () => {
+      const dt = draggableTexts[activeSlideIndex];
+      if (dt) dt.style.fontFamily = fontFamilyInput.value;
+    });
+
+    fontColorInput.addEventListener('input', () => {
+      const dt = draggableTexts[activeSlideIndex];
+      if (dt) dt.style.color = fontColorInput.value;
+    });
+
+    // Drag and drop functionality for text within slide bounds
+    draggableTexts.forEach((draggable) => {
+      let isDragging = false;
+      let startX, startY, origX, origY;
+
+      draggable.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        isDragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        // Get current position relative to swiper container
+        const rect = draggable.getBoundingClientRect();
+        const parentRect = draggable.parentElement.getBoundingClientRect();
+        origX = rect.left - parentRect.left;
+        origY = rect.top - parentRect.top;
+        draggable.setPointerCapture(e.pointerId);
+      });
+
+      draggable.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+
+        const parent = draggable.parentElement;
+        const parentRect = parent.getBoundingClientRect();
+
+        // Calculate new position
+        let newX = origX + e.clientX - startX;
+        let newY = origY + e.clientY - startY;
+
+        // Boundary constraining
+        newX = Math.max(0, Math.min(newX, parentRect.width - draggable.offsetWidth));
+        newY = Math.max(0, Math.min(newY, parentRect.height - draggable.offsetHeight));
+
+        draggable.style.left = newX + 'px';
+        draggable.style.top = newY + 'px';
+      });
+
+      draggable.addEventListener('pointerup', (e) => {
+        isDragging = false;
+        draggable.releasePointerCapture(e.pointerId);
+      });
+
+      // Also support cancelling drag on pointercancel
+      draggable.addEventListener('pointercancel', () => {
+        isDragging = false;
+      });
+    });
+  </script>
+</body>
+</html>

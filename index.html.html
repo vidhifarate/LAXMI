@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAXMI</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Your external stylesheet -->
+  <style>
+    /* Global */
+:root {
+  --primary-color: #2c3e50;
+  --secondary-color: #ffffff;
+  --accent-color: #e74c3c;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f4f4f9;
+  color: #333;
+}
+
+/* Header */
+#header {
+  width: 100%;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(44, 62, 80, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-content {
+  text-align: left;
+  color: #fff;
+  max-width: 600px;
+  padding: 20px;
+}
+
+.hero-btn {
+  display: inline-block;
+  padding: 10px 20px;
+  margin-top: 10px;
+  background: var(--accent-color);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.hero-btn:hover {
+  background: #c0392b;
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+  justify-content: center;
+}
+
+/* Cards */
+.scheme-cards {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.scheme-cards .card {
+  padding: 15px;
+  background: #fff;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.scheme-cards h3 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  color: var(--primary-color);
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 500px;
+  width: 90%;
+  text-align: left;
+  position: relative;
+}
+
+.close-modal {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #555;
+}
+
+.close-modal:hover {
+  color: #000;
+}
+
+/* Footer */
+footer {
+  margin-top: 40px;
+  background: var(--primary-color);
+  color: var(--secondary-color);
+  text-align: center;
+  padding: 15px;
+  font-size: 0.9rem;
+}
+
+  </style>
+
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement(
+        {pageLanguage: 'en', includedLanguages: 'hi', layout: google.translate.TranslateElement.InlineLayout.SIMPLE},
+        'google_translate_element'
+      );
+    }
+  </script>
+  <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</head>
+<body>
+  <!-- <--header--> 
+
+ <div id="header"></div>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+  $(function(){
+    $("#header").load("header.html");
+  });
+</script>
+
+
+
+  <section class="hero mb-4">
+    <div class="hero-overlay">
+      <div class="hero-content">
+        <p class="mb-2" style="font-size: 1rem;">Learn Invest Grow</p>
+        <h1 style="font-size: 2.8rem; font-weight: bold; margin-bottom: 1rem; line-height: 1.2;">
+          Empowering Women<br>For a Better Future
+        </h1>
+        <a href="index1.html" class="hero-btn">FIND SCHEMES FOR YOU</a>
+        <p style="margin-top: 1rem; font-size: 1rem; text-align: left; color: #f0f0f0; line-height: 1.5;">
+          Discover government schemes tailored to your needs and take the first step towards empowerment.
+        </p>
+      </div>
+    </div>
+    <img src="assets/heroimage.png" 
+     alt="Empowering Women" 
+     class="w-100 h-100" 
+     style="object-fit: cover; object-position: center;">
+
+
+
+  </section>
+
+
+  <section class="filters container">
+    <input type="text" id="searchInput" class="form-control mb-2" placeholder="Search schemes by name..." style="max-width: 220px;">
+    <select id="filterAge" class="form-select mb-2" style="max-width: 180px;">
+      <option value="">Age Group</option>
+      <option value="18-25">18-25</option>
+      <option value="26-40">26-40</option>
+      <option value="41+">41+</option>
+    </select>
+    <select id="filterIncome" class="form-select mb-2" style="max-width: 180px;">
+      <option value="">Income Level</option>
+      <option value="low">Low</option>
+      <option value="middle">Middle</option>
+      <option value="high">High</option>
+    </select>
+    <select id="filterEducation" class="form-select mb-2" style="max-width: 180px;">
+      <option value="">Education</option>
+      <option value="none">None</option>
+      <option value="school">School Level</option>
+      <option value="college">College Level</option>
+    </select>
+    <select id="filterState" class="form-select mb-2" style="max-width: 180px;">
+      <option value="">State</option>
+      <option value="Maharashtra">Maharashtra</option>
+      <option value="Delhi">Delhi</option>
+      <option value="Karnataka">Karnataka</option>
+    </select>
+    <button onclick="filterSchemes()" class="btn btn-primary mb-2" style="background-color: var(--primary-color); color: var(--secondary-color);">Search</button>
+  </section>
+
+
+  <section class="scheme-cards container" id="schemeCards"></section>
+
+
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeModal()">&times;</span>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDescription"></p>
+    </div>
+  </div>
+
+
+  <footer>
+    <p>&copy; 2025 LAXMI Portal. All rights reserved.</p>
+  </footer>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    let schemes = [];
+
+
+    async function loadSchemes() {
+      try {
+        const res = await fetch('schemes.json');
+        schemes = await res.json();
+        displaySchemes(schemes);
+      } catch (err) {
+        console.error("Failed to load schemes:", err);
+        document.getElementById('schemeCards').innerHTML = '<p class="text-center">Error loading schemes.</p>';
+      }
+    }
+
+
+    function displaySchemes(filtered) {
+      const container = document.getElementById('schemeCards');
+      container.innerHTML = '';
+      if (filtered.length === 0) {
+        container.innerHTML = '<p class="text-center">No matching schemes found.</p>';
+        return;
+      }
+      filtered.forEach((scheme, index) => {
+        container.innerHTML += `
+          <div class="card mb-3">
+            <h3>${scheme.title}</h3>
+            <p>${scheme.description.slice(0, 60)}...</p>
+            <button onclick="openModal(${index})" class="btn btn-primary" style="background-color: var(--primary-color); color: var(--secondary-color);">Know More</button>
+          </div>`;
+      });
+    }
+
+
+    function filterSchemes() {
+      const searchValue = document.getElementById('searchInput').value.toLowerCase();
+      const age = document.getElementById('filterAge').value;
+      const income = document.getElementById('filterIncome').value;
+      const education = document.getElementById('filterEducation').value;
+      const state = document.getElementById('filterState').value;
+
+
+      const filtered = schemes.filter(s => {
+        return (
+          s.title.toLowerCase().includes(searchValue) &&
+          (age === '' || s.ageGroup === age) &&
+          (income === '' || s.income === income) &&
+          (education === '' || s.education === education) &&
+          (state === '' || s.state === state)
+        );
+      });
+      displaySchemes(filtered);
+    }
+    
+
+
+    function openModal(index) {
+      const modal = document.getElementById('modal');
+      const scheme = schemes[index];
+      document.getElementById('modalTitle').innerText = scheme.title;
+      document.getElementById('modalDescription').innerText = scheme.description;
+      modal.style.display = 'flex';
+    }
+
+
+    function closeModal() {
+      document.getElementById('modal').style.display = 'none';
+    }
+
+
+    loadSchemes();
+
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Recommended Schemes</title>
+</head>
+<body>
+    <h2>Your Top Eligible Schemes</h2>
+    
+    {% if schemes %}
+        <ul>
+        {% for scheme in schemes %}
+            <li>
+                <strong>{{ scheme.scheme_name }}</strong><br>
+                {{ scheme.benefits_summary }}
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No matching schemes found!</p>
+    {% endif %}
+    
+    <a href="/" class="back-btn">Back to Form</a>
+</body>
+</html>

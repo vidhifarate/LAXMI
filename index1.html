@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Scheme Recommendation Multi-step Form</title>
+<!-- Bootstrap CSS CDN -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" />
+<style>
+  body {
+    background: #f8fafc;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+  }
+  .form-section {
+    background: #fff;
+    border-radius: 1rem;
+    box-shadow: 0 2px 10px rgba(215, 225, 236, 0.25);
+    padding: 2rem 3rem;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .form-title {
+    color: #384353;
+    font-weight: 600;
+  }
+  .step-navigation {
+    margin-top: 1.5rem;
+  }
+  #conditionalFields {
+    margin-top: 1rem;
+    padding: 1rem;
+    border: 1px solid #ced4da;
+    border-radius: 0.5rem;
+    background: #f9fafb;
+  }
+  .hidden {
+    display: none !important;
+  }
+  .form-text {
+    font-size: 0.875em;
+    color: #6c757d;
+  }
+  select[multiple] {
+    height: auto !important;
+  }
+</style>
+</head>
+<body>
+
+<div id="header"></div>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+  $(function(){
+    $("#header").load("header.html");
+  });
+</script>
+
+<div class="container">
+  <form id="multiStepForm" class="form-section" method="POST" action="/recommend">
+    <!-- PAGE 1 -->
+    <div id="page1" class="form-page">
+      <h3 class="mb-4 form-title">Page 1: Basic Demographic Information</h3>
+      <input type="hidden" id="gender" name="gender" value="Female" />
+
+      <div class="mb-3">
+        <label for="age" class="form-label">Age <span class="text-danger">*</span></label>
+        <input type="number" id="age" name="age" class="form-control" placeholder="Enter your age" min="10" max="100" required />
+        <div class="invalid-feedback">Please enter your age (10-100).</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="state" class="form-label">State / Region <span class="text-danger">*</span></label>
+        <select id="state" name="state" class="form-select" required>
+          <option value="" disabled selected>-- Select your State/Region --</option>
+          <option value="Maharashtra">Maharashtra</option>
+        </select>
+        <div class="invalid-feedback">Please select your state/region.</div>
+      </div>
+
+      <div class="mb-4">
+        <label for="area" class="form-label">Rural / Urban Location <span class="text-danger">*</span></label>
+        <select id="area" name="area" class="form-select" required>
+          <option value="" disabled selected>-- Select Area Type --</option>
+          <option value="Rural">Rural</option>
+          <option value="Urban">Urban</option>
+        </select>
+        <div class="invalid-feedback">Please select your area type.</div>
+      </div>
+
+      <div class="step-navigation d-flex justify-content-end">
+        <button type="button" class="btn btn-primary" id="nextToPage2">Next</button>
+      </div>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div id="page2" class="form-page hidden">
+      <h3 class="mb-4 form-title">Page 2: Social and Economic Category & Educational Status</h3>
+
+      <div class="mb-3">
+        <label for="community" class="form-label">Community / Caste Category <span class="text-danger">*</span></label>
+        <select id="community" name="community" class="form-select" required>
+          <option value="" disabled selected>-- Select your community --</option>
+          <option>General</option>
+          <option>SC</option>
+          <option>ST</option>
+          <option>OBC</option>
+          <option>VJNT</option>
+          <option>SBC</option>
+          <option>Special Backward Classes</option>
+          <option>Charmakar</option>
+          <option>Other</option>
+        </select>
+        <div class="invalid-feedback">Please select your community.</div>
+      </div>
+
+      <div class="mb-4">
+        <label for="annualIncome" class="form-label">Annual Family Income <span class="text-danger">*</span></label>
+        <select id="annualIncome" name="annualIncome" class="form-select" required>
+          <option value="" disabled selected>-- Select income bracket --</option>
+          <option value="<1L">&lt; ₹1L</option>
+          <option value="1-2.5L">₹1–2.5L</option>
+          <option value="2.5-5L">₹2.5–5L</option>
+          <option value="5-8L">₹5–8L</option>
+          <option value="8L+">₹8L+</option>
+        </select>
+        <div class="invalid-feedback">Please select your income bracket.</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="educationLevel" class="form-label">Current Education Level <span class="text-danger">*</span></label>
+        <select id="educationLevel" name="educationLevel" class="form-select" required>
+          <option value="" disabled selected>-- Select education level --</option>
+          <option>Below 8th</option>
+          <option>8th–10th</option>
+          <option>11th–12th</option>
+          <option>Diploma/ITI</option>
+          <option>Undergraduate</option>
+          <option>Postgraduate</option>
+          <option>Ph.D.</option>
+          <option>Not in School/College</option>
+        </select>
+        <div class="invalid-feedback">Please select your education level.</div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label d-block">Are you currently enrolled in school/college?</label>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="enrolledNow" id="enrolledYes" value="Yes" required />
+          <label class="form-check-label" for="enrolledYes">Yes</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="enrolledNow" id="enrolledNo" value="No" />
+          <label class="form-check-label" for="enrolledNo">No</label>
+        </div>
+        <div class="invalid-feedback d-block">Please select an option.</div>
+      </div>
+
+      <div class="mb-4">
+        <label for="employmentStatus" class="form-label">Employment Status <span class="text-danger">*</span></label>
+        <select id="employmentStatus" name="employmentStatus" class="form-select" required>
+          <option value="" disabled selected>-- Select employment status --</option>
+          <option>Unemployed</option>
+          <option>Student</option>
+          <option>Employed</option>
+          <option>Self-Employed</option>
+          <option>Homemaker</option>
+          <option>Retired</option>
+        </select>
+        <div class="invalid-feedback">Please select your employment status.</div>
+      </div>
+
+      <div class="mb-4">
+        <label for="profession" class="form-label">Profession/Occupation (optional)</label>
+        <select id="profession" name="profession" class="form-select" multiple>
+          <option>Farmer</option>
+          <option>Worker</option>
+          <option>Scientist</option>
+          <option>Teacher</option>
+          <option>Student</option>
+          <option>Other</option>
+        </select>
+        <div class="form-text">Hold Ctrl (Cmd) to select multiple.</div>
+      </div>
+
+      <div class="step-navigation d-flex justify-content-between">
+        <button type="button" class="btn btn-secondary" id="backToPage1">Back</button>
+        <button type="button" class="btn btn-primary" id="nextToPage3">Next</button>
+      </div>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div id="page3" class="form-page hidden">
+      <h3 class="mb-4 form-title">Page 3: Specific Situational Criteria & Personal Circumstances</h3>
+
+      <h5>Are you a:</h5>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="widow" name="widow" />
+            <label class="form-check-label" for="widow">Widow</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="divorcee" name="divorcee" />
+            <label class="form-check-label" for="divorcee">Divorcee</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="disabled" name="disabled" />
+            <label class="form-check-label" for="disabled">Disabled / Person with Disability</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="singleGirlChild" name="singleGirlChild" />
+            <label class="form-check-label" for="singleGirlChild">Single Girl Child</label>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="exServiceman" name="exServiceman" />
+            <label class="form-check-label" for="exServiceman">Ex-Serviceman / Widow of Ex-Serviceman</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="workerFamily" name="workerFamily" />
+            <label class="form-check-label" for="workerFamily">Child of construction or jute worker</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="bpl" name="bpl" />
+            <label class="form-check-label" for="bpl">Belonging to BPL (Below Poverty Line) family</label>
+          </div>
+        </div>
+      </div>
+
+      <hr class="my-4" />
+
+      <div class="mb-3">
+        <label class="form-label d-block">Pregnancy / Lactating Mother</label>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="pregnant" id="pregnantYes" value="Yes" required />
+          <label class="form-check-label" for="pregnantYes">Yes</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="pregnant" id="pregnantNo" value="No" />
+          <label class="form-check-label" for="pregnantNo">No</label>
+        </div>
+        <div class="invalid-feedback d-block">Please select an option.</div>
+      </div>
+
+      <div id="conditionalFieldsPage3" class="hidden">
+        <div class="mb-3">
+          <label for="numChildren" class="form-label">Number of Children</label>
+          <select id="numChildren" name="numChildren" class="form-select">
+            <option value="" disabled selected>-- Select number of children --</option>
+            <option>0</option>
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4+</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="maritalStatus" class="form-label">Marital Status</label>
+          <select id="maritalStatus" name="maritalStatus" class="form-select">
+            <option value="" disabled selected>-- Select marital status --</option>
+            <option>Married</option>
+            <option>Unmarried</option>
+            <option>Widowed</option>
+            <option>Divorced</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label">Are you applying for:</label>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="applyingFor" id="applyingForSelf" value="Yourself" checked />
+            <label class="form-check-label" for="applyingForSelf">Yourself</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="applyingFor" id="applyingForMinor" value="On behalf of minor girl" />
+            <label class="form-check-label" for="applyingForMinor">On behalf of minor girl (for guardians)</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-navigation d-flex justify-content-between mt-4">
+        <button type="button" class="btn btn-secondary" id="backToPage2">Back</button>
+        <button type="button" class="btn btn-primary" id="nextToPage4">Next</button>
+      </div>
+    </div>
+
+    <!-- PAGE 4 -->
+    <div id="page4" class="form-page hidden">
+      <h3 class="mb-4 form-title">Page 4: Needs, Purpose & Other Criteria</h3>
+
+      <div class="mb-3">
+        <label class="form-label">What kind of benefit/support are you looking for? <span class="text-danger">*</span></label>
+        <div class="row">
+          <div class="col-md-6">
+            <div class="form-check">
+              <input type="checkbox" id="needsEducation" name="benefits" value="Education (scholarships)" class="form-check-input" />
+              <label class="form-check-label" for="needsEducation">Education (scholarships)</label>
+            </div>
+            <div class="form-check">
+              <input type="checkbox" id="needsFinancialAid" name="benefits" value="Financial aid/loan" class="form-check-input" />
+              <label class="form-check-label" for="needsFinancialAid">Financial aid/loan</label>
+            </div>
+            <div class="form-check">
+              <input type="checkbox" id="needsMaternity" name="benefits" value="Maternity benefit" class="form-check-input" />
+              <label class="form-check-label" for="needsMaternity">Maternity benefit</label>
+            </div>
+            <div class="form-check">
+              <input type="checkbox" id="needsEmployment" name="benefits" value="Employment/skill training" class="form-check-input" />
+              <label class="form-check-label" for="needsEmployment">Employment/skill training</label>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-check">
+              <input type="checkbox" id="needsEntrepreneurship" name="benefits" value="Entrepreneurship/startup support" class="form-check-input" />
+              <label class="form-check-label" for="needsEntrepreneurship">Entrepreneurship/startup support</label>
+            </div>
+            <div class="form-check">
+              <input type="checkbox" id="needsPension" name="benefits" value="Pension" class="form-check-input" />
+              <label class="form-check-label" for="needsPension">Pension</label>
+            </div>
+            <div class="form-check">
+              <input type="checkbox" id="needsHealthcare" name="benefits" value="Healthcare" class="form-check-input" />
+              <label class="form-check-label" for="needsHealthcare">Healthcare</label>
+            </div>
+            <div class="form-check">
+              <input type="checkbox" id="needsHousing" name="benefits" value="Housing/hostels" class="form-check-input" />
+              <label class="form-check-label" for="needsHousing">Housing/hostels</label>
+            </div>
+            <div class="form-check">
+              <input type="checkbox" id="needsOther" name="benefits" value="Other" class="form-check-input" />
+              <label class="form-check-label" for="needsOther">Other</label>
+            </div>
+          </div>
+        </div>
+        <div class="invalid-feedback d-block" id="benefits-invalid-feedback" style="display:none;">
+          Please select at least one benefit/support.
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label for="keywords" class="form-label">Keywords / Special needs (optional)</label>
+        <input type="text" id="keywords" name="keywords" class="form-control" placeholder="E.g. 'PhD research', 'loan for startup'" />
+      </div>
+
+      <div class="mb-3 form-check">
+        <input type="checkbox" class="form-check-input" id="showAdvanced" />
+        <label class="form-check-label" for="showAdvanced">Show Advanced Criteria</label>
+      </div>
+
+      <div id="advancedCriteria" class="hidden">
+        <div class="mb-3">
+          <label class="form-label d-block">Disability Status</label>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="disabilityStatus" id="disabilityYes" value="Yes" />
+            <label class="form-check-label" for="disabilityYes">Yes</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="disabilityStatus" id="disabilityNo" value="No" checked />
+            <label class="form-check-label" for="disabilityNo">No</label>
+          </div>
+        </div>
+
+        <div class="mb-4" id="disabilityTypeContainer" style="display:none;">
+          <label for="disabilityType" class="form-label">Disability Type</label>
+          <input type="text" id="disabilityType" name="disabilityType" class="form-control" placeholder="Specify disability type" />
+        </div>
+
+        <div class="mb-3">
+          <label for="preferredBenefitAmount" class="form-label">Minimum / Preferred Amount of Benefit</label>
+          <input type="number" id="preferredBenefitAmount" name="preferredBenefitAmount" class="form-control" min="0" placeholder="Enter preferred benefit amount (₹)" />
+        </div>
+
+        <div class="mb-3">
+          <label for="applicationMethod" class="form-label">Application Method Preference</label>
+          <select id="applicationMethod" name="applicationMethod" class="form-select">
+            <option value="" selected>-- Select Application Method --</option>
+            <option>Online</option>
+            <option>Offline</option>
+            <option>Either</option>
+          </select>
+        </div>
+
+        <div class="mb-4">
+          <label for="ministryDept" class="form-label">Ministry / Department Preference</label>
+          <select id="ministryDept" name="ministryDept" class="form-select">
+            <option value="" selected>-- Select Ministry/Department --</option>
+            <option>Ministry of Women and Child Development</option>
+            <option>Ministry of Health and Family Welfare</option>
+            <option>Ministry of Social Justice and Empowerment</option>
+            <option>Ministry of Rural Development</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="step-navigation d-flex justify-content-between">
+        <button type="button" class="btn btn-secondary" id="backToPage3">Back</button>
+        <button type="submit" class="btn btn-success" id="submitBtn">Submit</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Read More functionality and rendering results -->
+<script>
+function toggleDetails(idx) {
+    const detailDiv = document.getElementById('details-' + idx);
+    if(detailDiv.style.display === 'none' || detailDiv.style.display === '') {
+        detailDiv.style.display = 'block';
+    } else {
+        detailDiv.style.display = 'none';
+    }
+}
+
+function renderResults(schemes) {
+    const container = document.getElementById('results');
+    container.innerHTML = '';
+    schemes.forEach((s, i) => {
+        container.innerHTML += `
+            <div>
+                <h4>${s.name}</h4>
+                <p>${s.description}</p>
+                <div id="details-${i}" style="display:none">${s.fullDetails}</div>
+                <button type="button" onclick="toggleDetails(${i})">Read More</button>
+            </div>`;
+    });
+}
+</script>
+
+<script>
+(() => {
+  const form = document.getElementById('multiStepForm');
+  const pages = [
+    document.getElementById('page1'),
+    document.getElementById('page2'),
+    document.getElementById('page3'),
+    document.getElementById('page4'),
+  ];
+
+  // Navigation buttons
+  const nextToPage2Btn = document.getElementById('nextToPage2');
+  const backToPage1Btn = document.getElementById('backToPage1');
+  const nextToPage3Btn = document.getElementById('nextToPage3');
+  const backToPage2Btn = document.getElementById('backToPage2');
+  const nextToPage4Btn = document.getElementById('nextToPage4');
+  const backToPage3Btn = document.getElementById('backToPage3');
+  const submitBtn = document.getElementById('submitBtn');
+
+  // Page 3 conditional fields related elements
+  const pregnantRadios = document.getElementsByName('pregnant');
+  const conditionalFieldsPage3 = document.getElementById('conditionalFieldsPage3');
+
+  // Page 4 advanced criteria toggle
+  const showAdvancedCheckbox = document.getElementById('showAdvanced');
+  const advancedCriteria = document.getElementById('advancedCriteria');
+
+  // Disability type container in Page 4
+  const disabilityYesRadio = document.getElementById('disabilityYes');
+  const disabilityNoRadio = document.getElementById('disabilityNo');
+  const disabilityTypeContainer = document.getElementById('disabilityTypeContainer');
+  const disabilityTypeInput = document.getElementById('disabilityType');
+
+  // Benefit checkboxes validation message
+  const benefitsCheckboxes = document.querySelectorAll('#page4 input[name="benefits"]');
+  const benefitsInvalidFeedback = document.getElementById('benefits-invalid-feedback');
+
+  // Helper to show a page, hide others
+  function showPage(pageIndex) {
+    pages.forEach((pg, idx) => {
+      pg.classList.toggle('hidden', idx !== pageIndex);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Validation helpers
+  function validatePage1() {
+    const age = form.age;
+    const state = form.state;
+    const area = form.area;
+    let valid = true;
+
+    if (!age.value || age.value < 10 || age.value > 100) {
+      age.classList.add('is-invalid');
+      valid = false;
+    } else {
+      age.classList.remove('is-invalid');
+    }
+    if (!state.value) {
+      state.classList.add('is-invalid');
+      valid = false;
+    } else {
+      state.classList.remove('is-invalid');
+    }
+
+    if (!area.value) {
+      area.classList.add('is-invalid');
+      valid = false;
+    } else {
+      area.classList.remove('is-invalid');
+    }
+    return valid;
+  }
+
+  function validatePage2() {
+    const fields = [form.community, form.annualIncome, form.educationLevel, form.employmentStatus];
+    let valid = true;
+    fields.forEach(field => {
+      if (!field.value) {
+        field.classList.add('is-invalid');
+        valid = false;
+      } else {
+        field.classList.remove('is-invalid');
+      }
+    });
+    const enrolledRadios = document.getElementsByName('enrolledNow');
+    if (![...enrolledRadios].some(r => r.checked)) {
+      enrolledRadios.forEach(r => r.classList.add('is-invalid'));
+      valid = false;
+    } else {
+      enrolledRadios.forEach(r => r.classList.remove('is-invalid'));
+    }
+    return valid;
+  }
+
+  function validatePage3() {
+    if (![...pregnantRadios].some(r => r.checked)) {
+      pregnantRadios.forEach(r => r.classList.add('is-invalid'));
+      return false;
+    } else {
+      pregnantRadios.forEach(r => r.classList.remove('is-invalid'));
+    }
+    return true;
+  }
+
+  function validatePage4() {
+    const anyChecked = [...benefitsCheckboxes].some(cb => cb.checked);
+    if (!anyChecked) {
+      benefitsInvalidFeedback.style.display = 'block';
+      benefitsCheckboxes.forEach(cb => cb.classList.add('is-invalid'));
+      return false;
+    } else {
+      benefitsInvalidFeedback.style.display = 'none';
+      benefitsCheckboxes.forEach(cb => cb.classList.remove('is-invalid'));
+    }
+    return true;
+  }
+
+  // Page 1 Next
+  nextToPage2Btn.addEventListener('click', () => {
+    if (validatePage1()) {
+      showPage(1);
+    }
+  });
+
+  // Page 2 Navigation
+  backToPage1Btn.addEventListener('click', () => showPage(0));
+  nextToPage3Btn.addEventListener('click', () => {
+    if (validatePage2()) {
+      showPage(2);
+    }
+  });
+
+  // Page 3 Navigation
+  backToPage2Btn.addEventListener('click', () => showPage(1));
+  nextToPage4Btn.addEventListener('click', () => {
+    if (validatePage3()) {
+      showPage(3);
+    }
+  });
+
+  // Page 4 Navigation
+  backToPage3Btn.addEventListener('click', () => showPage(2));
+
+  // Pregnancy radio toggle for conditional fields
+  pregnantRadios.forEach(radio => {
+    radio.addEventListener('change', () => {
+      if (radio.value === 'Yes' && radio.checked) {
+        conditionalFieldsPage3.classList.remove('hidden');
+        form.numChildren.setAttribute('required', 'required');
+        form.maritalStatus.setAttribute('required', 'required');
+      } else if (radio.value === 'No' && radio.checked) {
+        conditionalFieldsPage3.classList.add('hidden');
+        form.numChildren.removeAttribute('required');
+        form.maritalStatus.removeAttribute('required');
+        form.numChildren.value = '';
+        form.maritalStatus.value = '';
+        form.applyingFor.forEach(r => {
+          if (r.value === 'Yourself') r.checked = true;
+        });
+      }
+    });
+  });
+
+  // Show advanced criteria toggle
+  showAdvancedCheckbox.addEventListener('change', () => {
+    if (showAdvancedCheckbox.checked) {
+      advancedCriteria.classList.remove('hidden');
+    } else {
+      advancedCriteria.classList.add('hidden');
+      disabilityNoRadio.checked = true;
+      disabilityTypeInput.value = '';
+      disabilityTypeContainer.style.display = 'none';
+      form.preferredBenefitAmount.value = '';
+      form.applicationMethod.value = '';
+      form.ministryDept.value = '';
+    }
+  });
+
+  // Disability status toggle for disability type input
+  disabilityYesRadio.addEventListener('change', () => {
+    if (disabilityYesRadio.checked) {
+      disabilityTypeContainer.style.display = 'block';
+      disabilityTypeInput.setAttribute('required', 'required');
+    }
+  });
+  disabilityNoRadio.addEventListener('change', () => {
+    if (disabilityNoRadio.checked) {
+      disabilityTypeContainer.style.display = 'none';
+      disabilityTypeInput.removeAttribute('required');
+      disabilityTypeInput.value = '';
+    }
+  });
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!validatePage4()) {
+      const firstInvalid = document.querySelector('#page4 .is-invalid');
+      if (firstInvalid) firstInvalid.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+
+    // Collect all form data including multi-selects and checkboxes
+    const formData = new FormData(form);
+    const data = {};
+
+    formData.forEach((value, key) => {
+      if (data[key]) {
+        if (Array.isArray(data[key])) {
+          data[key].push(value);
+        } else {
+          data[key] = [data[key], value];
+        }
+      } else {
+        data[key] = value;
+      }
+    });
+
+    // For multi-select profession, use selectedOptions to get values
+    const professionSelect = form.profession;
+    const selectedProfessions = Array.from(professionSelect.selectedOptions).map(opt => opt.value);
+    data.profession = selectedProfessions;
+
+    let resultsDiv = document.getElementById('results');
+    if (!resultsDiv) {
+      resultsDiv = document.createElement('div');
+      resultsDiv.id = 'results';
+      resultsDiv.style.marginTop = '2rem';
+      resultsDiv.style.padding = '1rem';
+      resultsDiv.style.background = '#fff';
+      resultsDiv.style.borderRadius = '0.5rem';
+      resultsDiv.style.boxShadow = '0 2px 5px rgba(0, 0, 0, 0.1)';
+      form.parentNode.appendChild(resultsDiv);
+    }
+    resultsDiv.innerHTML = '<p>Loading schemes...</p>';
+
+    try {
+      const response = await fetch('http://127.0.0.1:5000/recommend', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+      const schemes = await response.json();
+
+      resultsDiv.innerHTML = '';
+      if (schemes.length === 0) {
+        resultsDiv.innerHTML = '<p class="text-muted">No schemes found for the given criteria.</p>';
+      } else {
+        // Use renderResults to show schemes with details toggling
+        renderResults(schemes);
+      }
+    } catch (error) {
+      console.error('Error:', error);
+      resultsDiv.innerHTML = '<p class="text-danger">Error fetching schemes. Please check if the server is running and try again.</p>';
+    }
+  });
+
+  showPage(0);
+})();
+</script>
+</body>
+</html>
